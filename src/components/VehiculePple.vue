@@ -33,7 +33,7 @@ const ajouterVehicule = () => {
               <input 
                   type="search" 
                   class="form-control ps-5" 
-                  placeholder="Rechercher un véhicule..."
+                  placeholder="Rechercher un véhicule "
               >
             </div>
             

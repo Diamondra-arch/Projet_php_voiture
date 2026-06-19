@@ -2,26 +2,27 @@
 import router from '@/router';
 import { ref } from 'vue';
 
-// Variables réactives nettoyées (pas d'accents dans les clés)
+// Variables réactives nettoyées
 const nouvelAchat = ref({
   id: '',
   nomClient: '',
   vehicule: '',
-  quantite: 1, // Une quantité par défaut de 1 est plus logique
+  quantite: 1,
   date: '',
 });
 
 const formulaire = ref(false);
 
-// Fonction de soumission adaptée
+// Fonction de soumission
 const ajouterAchat = () => {
   console.log('Achat à ajouter :', nouvelAchat.value);
   // Ta logique pour insérer dans le tableau viendra ici
   formulaire.value = false; // Ferme le formulaire après l'enregistrement
 };
+
 const fact = async () => {
-    router.push('/facture');
-}
+  router.push('/facture');
+};
 </script>
 
 <template>
@@ -29,14 +30,13 @@ const fact = async () => {
 
     <h2 class="mb-4 text-dark fw-bold">Achats</h2>
     
-    <div class="d-flex justify-content-between align-items-center w-100 mb-4">
-        <div class="position-relative" style="width: 100%; max-width: 350px;">
-          <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
-          <input 
-              type="search" 
-              class="form-control ps-5" 
-              placeholder="Rechercher un achat..."
-          >
+    <div class="mb-2 text-secondary small fw-semibold">Rechercher un achat entre deux dates :</div>
+    <div class="d-flex justify-content-between align-items-center w-100 mb-4 flex-wrap gap-3">
+        <div class="d-flex align-items-center gap-2" style="width: 100%; max-width: 450px;">
+          <input type="date" class="form-control" aria-label="Date de début">
+          <span class="text-muted px-1">à</span>
+          <input type="date" class="form-control" aria-label="Date de fin">
+          <button class="btn btn-primary"><i class="bi bi-search"></i></button>
         </div>
         
         <div>
@@ -128,17 +128,16 @@ const fact = async () => {
             <th class="fw-bold py-3">Date</th>
             <th class="fw-bold py-3">Actions</th>
             <th class="fw-bold py-3">Facture</th>
-            
           </tr>
         </thead>
 
         <tbody class="table-light text-secondary">
           <tr>
-            <td>-</td>
-            <td>-</td>
-            <td>-</td>
-            <td>-</td>
-            <td>-</td>
+            <td>A-001</td>
+            <td>Jean Dupont</td>
+            <td>MITSUBISHI L200</td>
+            <td>1</td>
+            <td>2026-06-19</td>
             <td>
               <button class="btn btn-link text-decoration-none p-2" title="Modifier">
                 <i class="bi bi-pencil-square text-primary fs-5"></i>
@@ -148,7 +147,7 @@ const fact = async () => {
               </button>
             </td>
             <td>
-                <button @click="fact" class="btn btn-link text-decoration-none p-2" title="Supprimer">
+              <button @click="fact" class="btn btn-link text-decoration-none p-2 fw-semibold d-inline-flex align-items-center gap-1" title="Voir la facture">
                 <i class="bi bi-receipt text-primary fs-5"></i> Voir facture
               </button>
             </td>
@@ -160,9 +159,26 @@ const fact = async () => {
 </template>
 
 <style scoped>
+
 thead tr th {
   background: transparent !important;
   color: #1f2937 !important; 
   border-bottom: none !important;
+}
+
+.form-control {
+  border-color: #dee2e6;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, background-color 0.2s ease-in-out;
+}
+
+.form-control:hover {
+  border-color: #b5b7b9;
+  background-color: #fcfcfc;
+}
+
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+  background-color: #fff;
 }
 </style>
